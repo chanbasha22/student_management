@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px 40px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        button {
+            padding: 11px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+        }
+
+        .add { background: #28a745; }
+        .delete { background: #dc3545; }
+        .show { background: #007bff; }
+        .update { background: #ffc107; color: #333; }
+    </style>
+
+    <!-- ✅ POPUP SCRIPT -->
+   <script>
+    window.onload = function () {
+        const params = new URLSearchParams(window.location.search);
+        const msg = params.get("msg");
+
+        if (msg === "added") {
+            alert("✅ Student added successfully!");
+        }
+        else if (msg === "deleted") {
+            alert("🗑️ Student deleted successfully!");
+        }
+        else if (msg === "updated") {
+            alert("✏️ Student updated successfully!");
+        }
+        else if (msg === "notfound") {
+            alert("❌ Student not found!");
+        }
+        else if (msg === "invalid") {
+            alert("⚠️ Please enter required details!");
+        }
+        else if (msg === "error") {
+            alert("⚠️ Something went wrong. Try again.");
+        }
+    };
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Management</h2>
+
+    <form method="get" action="register">
+        <label>Name</label>
+        <input type="text" name="name">
+
+        <label>Age</label>
+        <input type="number" name="age">
+
+        <label>Gender</label>
+        <select name="gender">
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <div class="btn-group">
+            <button class="add" type="submit" name="action" value="add">Add</button>
+            <button class="delete" type="submit" name="action" value="delete">Delete</button>
+            <button class="show" type="submit" name="action" value="show">Show</button>
+            <button class="update" type="submit" name="action" value="update">Update</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
